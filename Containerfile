@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/python-314-minimal:9.9-1796914464
+FROM registry.access.redhat.com/ubi9/python-314-minimal:latest AS build
 COPY --from=ghcr.io/astral-sh/uv:0.6 /uv /usr/local/bin/uv
 
 USER 0
@@ -8,7 +8,7 @@ RUN uv sync --locked --no-dev --no-install-project --no-python-downloads
 COPY app ./app
 RUN chown -R 1001:0 /src && chmod -R g=u /src
 
-FROM registry.redhat.io/ubi9/python-314-minimal:9.9-1796914464
+FROM registry.access.redhat.com/ubi9/python-314-minimal:latest
 WORKDIR /src
 COPY --from=build --chown=1001:0 /src /src
 USER 1001
